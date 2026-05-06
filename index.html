@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter | Scuderia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="top-nav-on-dark">
+        <div class="nav-content">
+            <div class="logo">SCUDERIA EX</div>
+            <div class="nav-links">
+                <a href="#" id="nav-rates" style="color: var(--primary);">Rates</a>
+                <a href="#" id="nav-charts">Charts</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-band-cinema">
+        <div class="hero-content">
+            <h1 class="display-mega">SPEED & PRECISION.</h1>
+            <p class="display-md">Global Currency Exchange in Real-Time.</p>
+        </div>
+    </header>
+
+    <main class="canvas">
+        <section class="converter-section">
+            <div class="driver-card converter-card" style="max-width: 800px;">
+                <div class="currency-selectors" style="margin-bottom: var(--spacing-sm);">
+                    <div class="input-group">
+                        <label class="caption-uppercase">From</label>
+                        <select id="from-currency" class="text-input-on-dark">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                    
+                    <button class="swap-btn" id="swap-btn" aria-label="Swap Currencies">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                        </svg>
+                    </button>
+
+                    <div class="input-group">
+                        <label class="caption-uppercase">To</label>
+                        <select id="to-currency" class="text-input-on-dark">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Rates View -->
+                <div id="view-rates" class="view-section">
+                    <h2 class="title-md" style="margin-top: var(--spacing-md); border-bottom: 1px solid var(--hairline); padding-bottom: var(--spacing-xs);">EXCHANGE RATE</h2>
+                    <div class="result-container" style="padding: var(--spacing-md) 0; text-align: center;">
+                        <div class="spec-cell">
+                            <div class="number-display" id="converted-amount">0.00</div>
+                            <div class="caption-uppercase" id="target-currency-label">USD</div>
+                        </div>
+                        <div class="rate-info body-sm text-muted" id="rate-info">Loading rates...</div>
+                    </div>
+                </div>
+
+                <!-- Charts View -->
+                <div id="view-charts" class="view-section" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: var(--spacing-md); border-bottom: 1px solid var(--hairline); padding-bottom: var(--spacing-xs);">
+                        <h2 class="title-md" id="chart-title" style="margin: 0;">PERFORMANCE CHART (1M)</h2>
+                    </div>
+                    <div class="time-toggles" style="display: flex; gap: var(--spacing-xs); margin-top: var(--spacing-sm); overflow-x: auto; padding-bottom: 8px;">
+                        <button class="time-toggle active" data-days="30" data-label="1M">1M</button>
+                        <button class="time-toggle" data-days="90" data-label="3M">3M</button>
+                        <button class="time-toggle" data-days="180" data-label="6M">6M</button>
+                        <button class="time-toggle" data-days="365" data-label="1Y">1Y</button>
+                        <button class="time-toggle" data-days="1095" data-label="3Y">3Y</button>
+                        <button class="time-toggle" data-days="1825" data-label="5Y">5Y</button>
+                        <button class="time-toggle" data-days="3650" data-label="10Y">10Y</button>
+                        <button class="time-toggle" data-days="10950" data-label="30Y">30Y</button>
+                        <button class="time-toggle" data-days="18250" data-label="50Y">50Y</button>
+                    </div>
+                    <div class="chart-container" style="position: relative; height:40vh; width:100%; margin-top: 16px;">
+                        <canvas id="rateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="livery-band">
+            <h2 class="display-lg">REAL-TIME MARKET DATA.</h2>
+            <p class="body-md text-ink">Powered by ExchangeRate-API</p>
+        </section>
+    </main>
+
+    <footer class="footer-dark">
+        <div class="footer-content">
+            <a href="#" class="footer-link">© 2026 Scuderia Exchange</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
